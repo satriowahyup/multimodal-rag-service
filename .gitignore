@@ -1,0 +1,49 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+wheels/
+*.egg-info/
+.Python
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime storage
+storage_data/
+
+# Testing, linting & coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Evaluation generated reports (keep directory structure if needed)
+eval/reports/*.json
+eval/reports/*.md
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Local design & planning docs
+docs/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
