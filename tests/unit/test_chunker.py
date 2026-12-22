@@ -8,8 +8,9 @@ from multimodal_rag_service.ingestion.parsers.base import ParsedElement
 
 def test_text_chunker_does_not_overlap_across_top_level_headings() -> None:
     chunker = DocumentChunker(target_tokens=80, max_tokens=120, overlap_tokens=20)
-    sec1_body = " ".join(f"alpha{i}" for i in range(60))
-    sec2_body = " ".join(f"beta{i}" for i in range(60))
+    # 20 words stay comfortably below max_tokens under both tiktoken BPE and word fallback
+    sec1_body = " ".join(f"alpha{i}" for i in range(20))
+    sec2_body = " ".join(f"beta{i}" for i in range(20))
 
     elements = [
         ParsedElement(
@@ -29,7 +30,7 @@ def test_text_chunker_does_not_overlap_across_top_level_headings() -> None:
 
     assert len(chunks) == 2
     assert "beta0" not in chunks[0].content
-    assert "alpha59" not in chunks[1].content
+    assert "alpha19" not in chunks[1].content
     assert chunks[0].section_heading == "1. Finance > Revenue"
     assert chunks[1].section_heading == "2. Operations > Uptime"
 
